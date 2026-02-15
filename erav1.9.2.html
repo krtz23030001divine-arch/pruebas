@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SISTEMA ERA v1.9.2 - Portal Financiero</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root { --era-dark: #0f172a; --era-gold: #fbbf24; --era-sidebar: #1e293b; }
+        body { background-color: #f1f5f9; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        
+        /* Layout Publicitario y de Contenido */
+        .main-wrapper { display: flex; min-height: 100vh; }
+        .ad-space { width: 160px; background: #e2e8f0; display: flex; align-items: center; justify-content: center; text-align: center; color: #94a3b8; font-weight: bold; border: 1px dashed #cbd5e1; }
+        .content-area { flex: 1; padding: 20px; }
+        
+        /* Indicadores Sidebar */
+        .sidebar-indicadores { width: 220px; background: var(--era-sidebar); color: white; padding: 20px; }
+        .indicador-card { background: rgba(255,255,255,0.05); border-radius: 10px; padding: 10px; margin-bottom: 10px; border-left: 3px solid var(--era-gold); }
+        .indicador-val { display: block; font-size: 1.1rem; font-weight: bold; color: var(--era-gold); }
+        
+        /* ERA Card Custom */
+        .era-card { border-radius: 24px; border: none; box-shadow: 0 10px 30px rgba(0,0,0,0.1); background: white; max-width: 900px; margin: auto; }
+        .modal-header { background: var(--era-dark); color: var(--era-gold); }
+        .limit-badge { font-size: 0.7rem; padding: 3px 8px; border-radius: 6px; background: #fee2e2; color: #991b1b; font-weight: 600; }
+        .no-limit { background: #dcfce7; color: #166534; }
+        .btn-go { background-color: var(--era-dark); color: white; font-size: 0.75rem; font-weight: 600; border-radius: 8px; }
+        th { text-transform: uppercase; font-size: 0.65rem; color: #64748b; background: #f8fafc; }
+    </style>
+</head>
+<body>
+
+<div class="main-wrapper">
+    <div class="ad-space d-none d-xl-flex">
+        <span>PUBLICIDAD PAGA<br>160x600</span>
+    </div>
+
+    <div class="sidebar-indicadores d-none d-lg-block">
+        <h6 class="text-uppercase fw-bold mb-4 small" style="color: #94a3b8;">Indicadores Económicos</h6>
+        <div class="indicador-card">
+            <small>UF (Hoy)</small>
+            <span class="indicador-val">$38.124</span>
+        </div>
+        <div class="indicador-card">
+            <small>Dólar Observado</small>
+            <span class="indicador-val">$950,42</span>
+        </div>
+        <div class="indicador-card">
+            <small>Euro</small>
+            <span class="indicador-val">$1.025,15</span>
+        </div>
+        <div class="indicador-card">
+            <small>UTM</small>
+            <span class="indicador-val">$66.520</span>
+        </div>
+        <hr class="my-4" style="opacity: 0.1;">
+        <p class="small text-muted text-center">Datos actualizados a 2026</p>
+    </div>
+
+    <div class="content-area">
+        <div class="era-card p-4 p-md-5">
+            <div class="text-center mb-4">
+                <h2 class="fw-bold mb-0">SISTEMA <span style="color:var(--era-gold)">ERA</span></h2>
+                <p class="text-muted small fw-bold">v1.9.2 - PORTAL ESTRATÉGICO</p>
+            </div>
+
+            <div class="row g-3 mb-4 text-start">
+                <div class="col-md-3 col-6">
+                    <label class="form-label small fw-bold">Edad Inicio</label>
+                    <input type="number" id="era-edad-ini" class="form-control" value="36">
+                </div>
+                <div class="col-md-3 col-6">
+                    <label class="form-label small fw-bold">Edad Meta</label>
+                    <input type="number" id="era-edad-fin" class="form-control" value="55">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label small fw-bold">Capital a Auditar (CLP)</label>
+                    <input type="number" id="era-capital" class="form-control form-control-lg" value="1000000">
+                </div>
+            </div>
+
+            <div class="mb-4 text-start">
+                <label class="form-label small fw-bold text-secondary mb-3">Checklist de Entidades:</label>
+                <div id="checklist-entidades" class="row g-2">
+                    <div class="col-md-4"><div class="p-2 border rounded"><input class="form-check-input me-2" type="checkbox" value="4.30" data-name="Mercado Pago" data-limit="5000000" data-url="https://www.mercadopago.cl/" checked><small>Mercado Pago (4.3%)</small></div></div>
+                    <div class="col-md-4"><div class="p-2 border rounded"><input class="form-check-input me-2" type="checkbox" value="6.00" data-name="Tenpo" data-limit="999999999" data-url="https://www.tenpo.cl/" checked><small>Tenpo (6.0%)</small></div></div>
+                    <div class="col-md-4"><div class="p-2 border rounded"><input class="form-check-input me-2" type="checkbox" value="5.00" data-name="Consorcio" data-limit="999999999" data-url="https://www.consorcio.cl/"><small>Consorcio (5.0%)</small></div></div>
+                    <div class="col-md-4"><div class="p-2 border rounded"><input class="form-check-input me-2" type="checkbox" value="4.61" data-name="Zurich" data-limit="999999999" data-url="https://www.zurich.cl/"><small>Zurich MM (4.6%)</small></div></div>
+                    <div class="col-md-4"><div class="p-2 border rounded"><input class="form-check-input me-2" type="checkbox" value="5.00" data-name="MACH" data-limit="999999999" data-url="https://www.somosmach.com/"><small>MACH Ahorro (5.0%)</small></div></div>
+                    <div class="col-md-4"><div class="p-2 border rounded"><input class="form-check-input me-2" type="checkbox" value="3.80" data-name="Banco Estado" data-limit="999999999" data-url="https://www.bancoestado.cl/"><small>B. Estado (3.8%)</small></div></div>
+                </div>
+            </div>
+
+            <button class="btn btn-dark btn-lg w-100 fw-bold py-3 shadow" onclick="compararERA()">GENERAR REPORTE AUDITADO 📊</button>
+        </div>
+    </div>
+
+    <div class="ad-space d-none d-xl-flex">
+        <span>PUBLICIDAD PAGA<br>160x600</span>
+    </div>
+</div>
+
+<div class="modal fade" id="modalComparativa" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content border-0">
+            <div class="modal-header border-0">
+                <h5 class="modal-title fw-bold">AUDITORÍA ERA - REPORTE DE PATRIMONIO</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div class="text-center mb-4"><span id="rango-badge" class="badge bg-warning text-dark p-2 px-3 fw-bold"></span></div>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead>
+                            <tr>
+                                <th>Entidad</th>
+                                <th class="text-end">Capital Inicial</th>
+                                <th class="text-center">Límite</th>
+                                <th class="text-end">Final Proyectado</th>
+                                <th class="text-end">Ganancia Neta</th>
+                                <th class="text-center">Operar</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-resultados"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+function compararERA() {
+    const edadIni = parseInt(document.getElementById('era-edad-ini').value);
+    const edadFin = parseInt(document.getElementById('era-edad-fin').value);
+    const capitalTotal = parseFloat(document.getElementById('era-capital').value);
+    const horizonte = edadFin - edadIni;
+
+    if (horizonte <= 0) return alert("Horizonte inválido");
+    const checks = document.querySelectorAll('#checklist-entidades input:checked');
+    
+    document.getElementById('rango-badge').innerText = `PROYECCIÓN: ${edadIni} A ${edadFin} AÑOS`;
+    const tabla = document.getElementById('tabla-resultados');
+    tabla.innerHTML = "";
+
+    checks.forEach(item => {
+        const tasa = parseFloat(item.value) / 100;
+        const nombre = item.getAttribute('data-name');
+        const limite = parseFloat(item.getAttribute('data-limit'));
+        const url = item.getAttribute('data-url');
+
+        let capEfectivo = (capitalTotal > limite) ? limite : capitalTotal;
+        let capOcioso = (capitalTotal > limite) ? (capitalTotal - limite) : 0;
+        const final = (capEfectivo * Math.pow((1 + tasa), horizonte)) + capOcioso;
+        const ganancia = final - capitalTotal;
+
+        const limitLabel = (limite > 100000000) ? 
+            `<span class="limit-badge no-limit">Sin Límite</span>` : 
+            `<span class="limit-badge">${fmt(limite)}</span>`;
+
+        tabla.innerHTML += `
+            <tr>
+                <td><div class="fw-bold">${nombre}</div><div class="small text-muted">${(tasa*100).toFixed(1)}% p.a.</div></td>
+                <td class="text-end text-muted small">${fmt(capitalTotal)}</td>
+                <td class="text-center">${limitLabel}</td>
+                <td class="text-end fw-bold">${fmt(final)}</td>
+                <td class="text-end text-success fw-bold">+${fmt(ganancia)}</td>
+                <td class="text-center"><a href="${url}" target="_blank" class="btn btn-go px-3 py-1">GESTIONAR 🔗</a></td>
+            </tr>`;
+    });
+    new bootstrap.Modal(document.getElementById('modalComparativa')).show();
+}
+
+function fmt(num) {
+    return new Intl.NumberFormat('es-CL', { style: 'currency', currency: 'CLP', maximumFractionDigits: 0 }).format(Math.round(num));
+}
+</script>
+</body>
+</html>
